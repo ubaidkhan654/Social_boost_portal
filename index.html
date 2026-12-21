@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Social Boost Portal</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6f9;color:#26354a;font-family:Arial}
@@ -21,14 +22,23 @@ button{cursor:pointer}
 .submit{width:100%;padding:17px;background:#079d76;color:white;border:0;border-radius:12px;font-size:17px;margin-top:20px}
 .copy{background:#079d76;color:white;border:0;padding:11px 18px;border-radius:8px}
 .notice{padding:15px;background:#f4f7fa;border-radius:10px}
-.platforms{display:flex;gap:10px;margin:15px 0}
+.platforms{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
 .platform{padding:14px;border:0;border-radius:10px;color:white;font-weight:bold}
 .ig{background:#e1306c}.tt{background:black}.yt{background:red}.fb{background:#1877f2}
-.order{padding:15px;border:1px solid #ddd;border-radius:12px;margin-top:12px}
+.order{padding:15px;border:1px solid #ddd;border-radius:12px;margin-top:12px;overflow-wrap:anywhere}
 .small{font-size:13px;color:#667}
 footer{text-align:center;padding:25px}
+.hidden{display:none}
+.status{font-weight:bold;color:#079d76}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.admin-actions button{padding:10px;border:0;border-radius:8px}
+.approve{background:#d8f5e8;color:#08794e}
+.reject{background:#ffe1e1;color:#b42318}
+.logout{background:#333;color:white;padding:10px;border:0;border-radius:8px}
+@media(max-width:500px){.stats{grid-template-columns:1fr}.card,.panel{padding:16px}}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -76,40 +86,55 @@ footer{text-align:center;padding:25px}
 <input id="customer" placeholder="Enter your name" required>
 
 <label>Campaign Budget (PKR)</label>
-<input id="budget" type="number" min="1" placeholder="Enter amount">
+<input id="budget" type="number" min="1" step="1" placeholder="Enter amount" required>
 
 <label>EasyPaisa Number</label>
 <p id="easyNumber">03XXXXXXXXX</p>
 <button class="copy" onclick="copyNumber()">Copy Number</button>
 
 <label>Transaction ID</label>
-<input id="transaction" placeholder="Enter transaction ID">
+<input id="transaction" placeholder="Enter transaction ID" required>
 
 <div class="notice" style="margin-top:18px">
 Payment verification is manual. Never share your PIN or OTP.
 </div>
 
-<button class="submit" onclick="submitOrder()">SUBMIT ORDER</button>
-<p class="small">Demo order system. Real payment verification and secure backend connection are still required.</p>
+<button class="submit" id="submitButton" onclick="submitOrder()">SUBMIT ORDER</button>
+<p id="orderMessage" class="small"></p>
+<p class="small">Orders are submitted for manual review. Payment is not automatically verified.</p>
 </section>
 
 <section class="card">
 <h2>Admin Dashboard</h2>
-<div class="notice">
+
+<div id="adminLoginNotice" class="notice">
+Please login with your administrator account to view orders.
+</div>
+
+<div id="adminArea" class="hidden">
+<button class="logout" onclick="adminLogout()">Logout</button>
+
+<div class="notice" style="margin-top:15px">
 Total Orders: <strong id="adminCount">0</strong><br>
 Pending Orders: <strong id="pendingCount">0</strong><br>
-Approved Orders: <strong id="approvedCount">0</strong>
+Approved Orders: <strong id="approvedCount">0</strong><br>
+Rejected Orders: <strong id="rejectedCount">0</strong>
 </div>
+
 <div id="adminOrders"></div>
+</div>
 </section>
 
-<section class="card">
+<section class="card" id="loginSection">
 <h2>Admin Login</h2>
+
 <label>Email</label>
 <input id="adminEmail" type="email" placeholder="Admin email">
+
 <label>Password</label>
 <input id="adminPassword" type="password" placeholder="Admin password">
-<button class="submit" onclick="adminLogin()">Login</button>
+
+<button class="submit" id="loginButton" onclick="adminLogin()">Login</button>
 <p id="loginMessage"></p>
 </section>
 
@@ -117,189 +142,381 @@ Approved Orders: <strong id="approvedCount">0</strong>
 
 <footer>© 2026 Social Boost Portal</footer>
 
-<script>
-const services={
-Instagram:["Instagram Post Promotion","Instagram Reel Promotion","Instagram Page Advertising"],
-TikTok:["TikTok Video Promotion","TikTok Account Advertising"],
-YouTube:["YouTube Video Promotion","YouTube Channel Advertising"],
-Facebook:["Facebook Page Promotion","Facebook Post Advertising"]
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp,
+  onSnapshot,
+  query,
+  orderBy,
+  doc,
+  updateDoc
+}
+from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBy-SBmGADLsfnQUwGMLf5kN1qIh1Fh1Eg",
+  authDomain: "social-boost-portal.firebaseapp.com",
+  projectId: "social-boost-portal",
+  storageBucket: "social-boost-portal.firebasestorage.app",
+  messagingSenderId: "414212645874",
+  appId: "1:414212645874:web:8587f15e02701ec13dc16b",
+  measurementId: "G-Y0ES7K16BH"
 };
 
-let orders=[];
-let loggedIn=false;
+const ADMIN_UID = "ZUIXPnhMEeUSNUmZwHFqzNuVqg32";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const services = {
+  Instagram: [
+    "Instagram Post Promotion",
+    "Instagram Reel Promotion",
+    "Instagram Page Advertising"
+  ],
+  TikTok: [
+    "TikTok Video Promotion",
+    "TikTok Account Advertising"
+  ],
+  YouTube: [
+    "YouTube Video Promotion",
+    "YouTube Channel Advertising"
+  ],
+  Facebook: [
+    "Facebook Page Promotion",
+    "Facebook Post Advertising"
+  ]
+};
+
+let loggedIn = false;
+let stopOrdersListener = null;
+
+function showMessage(id,message,color){
+  const el = document.getElementById(id);
+  el.textContent = message;
+  if(color) el.style.color = color;
+}
 
 function loadServices(){
-let category=document.getElementById("category").value;
-let select=document.getElementById("service");
-select.innerHTML="";
-services[category].forEach(item=>{
-let option=document.createElement("option");
-option.textContent=item;
-select.appendChild(option);
-});
+  const category = document.getElementById("category").value;
+  const select = document.getElementById("service");
+
+  select.innerHTML = "";
+
+  services[category].forEach(item => {
+    const option = document.createElement("option");
+    option.value = item;
+    option.textContent = item;
+    select.appendChild(option);
+  });
 }
 
 function choose(name){
-document.getElementById("category").value=name;
-loadServices();
+  document.getElementById("category").value = name;
+  loadServices();
 }
 
-function copyNumber(){
-let number=document.getElementById("easyNumber").textContent;
-if(navigator.clipboard){
-navigator.clipboard.writeText(number)
-.then(()=>alert("Number copied!"))
-.catch(()=>alert("Please copy manually."));
-}else{
-alert("Please copy the number manually.");
-}
-}
+async function copyNumber(){
+  const number = document.getElementById("easyNumber").textContent;
 
-function saveOrders(){
-try{
-localStorage.setItem("socialBoostOrders",JSON.stringify(orders));
-}catch(e){
-alert("Could not save orders on this browser.");
-}
+  try{
+    await navigator.clipboard.writeText(number);
+    alert("Number copied!");
+  }catch(error){
+    alert("Please copy the number manually.");
+  }
 }
 
-function submitOrder(){
-let customer=document.getElementById("customer").value.trim();
-let link=document.getElementById("link").value.trim();
-let budget=Number(document.getElementById("budget").value);
-let transaction=document.getElementById("transaction").value.trim();
+async function submitOrder(){
 
-if(!customer||!link||!budget||budget<1||!transaction){
-alert("Please complete all fields.");
-return;
-}
-if(!/^https?:\/\/.+/i.test(link)){
-alert("Enter a valid public link.");
-return;
-}
-if(!Number.isSafeInteger(budget)){
-alert("Enter a valid whole-number budget.");
-return;
-}
+  const button = document.getElementById("submitButton");
 
-let order={
-id:"SB"+Date.now(),
-customer:customer,
-category:document.getElementById("category").value,
-service:document.getElementById("service").value,
-link:link,
-budget:budget,
-transaction:transaction,
-status:"Pending"
-};
+  const customer = document.getElementById("customer").value.trim();
+  const link = document.getElementById("link").value.trim();
+  const budget = Number(document.getElementById("budget").value);
+  const transaction = document.getElementById("transaction").value.trim();
+  const category = document.getElementById("category").value;
+  const service = document.getElementById("service").value;
 
-orders.push(order);
-saveOrders();
-renderOrders();
+  if(!customer || !link || !budget || !transaction){
+    showMessage("orderMessage","Please complete all fields.","red");
+    return;
+  }
 
-alert("Demo order saved in this browser. Payment is not verified.");
-}
+  let parsedLink;
 
-function adminLogin(){
-let email=document.getElementById("adminEmail").value;
-let password=document.getElementById("adminPassword").value;
+  try{
+    parsedLink = new URL(link);
+  }catch(error){
+    showMessage("orderMessage","Please enter a valid link.","red");
+    return;
+  }
 
-/* Demo only: replace with secure server authentication */
-if(email==="admin@example.com" && password==="CHANGE_THIS_PASSWORD"){
-loggedIn=true;
-document.getElementById("loginMessage").textContent="Demo admin login successful.";
-renderOrders();
-}else{
-document.getElementById("loginMessage").textContent="Login failed. Configure secure server authentication first.";
-}
-}
+  if(parsedLink.protocol !== "https:"){
+    showMessage("orderMessage","Please use a secure HTTPS link.","red");
+    return;
+  }
 
-function updateStatus(id,status){
-if(!loggedIn){
-alert("Admin login required.");
-return;
-}
-let order=orders.find(o=>o.id===id);
-if(order){
-order.status=status;
-saveOrders();
-renderOrders();
-}
-}
+  if(!Number.isSafeInteger(budget) || budget < 1){
+    showMessage("orderMessage","Enter a valid whole-number budget.","red");
+    return;
+  }
 
-function renderOrders(){
-document.getElementById("orderCount").textContent=orders.length;
-document.getElementById("adminCount").textContent=orders.length;
-document.getElementById("pendingCount").textContent=orders.filter(o=>o.status==="Pending").length;
-document.getElementById("approvedCount").textContent=orders.filter(o=>o.status==="Approved").length;
+  button.disabled = true;
+  button.textContent = "Submitting...";
 
-let box=document.getElementById("adminOrders");
-box.innerHTML="";
+  try{
 
-if(!loggedIn){
-box.textContent="Please login to view order details.";
-return;
+    await addDoc(collection(db,"orders"),{
+      customer: customer,
+      category: category,
+      service: service,
+      link: link,
+      budget: budget,
+      transaction: transaction,
+      status: "Pending",
+      createdAt: serverTimestamp()
+    });
+
+    showMessage(
+      "orderMessage",
+      "Your order was submitted successfully for manual review.",
+      "green"
+    );
+
+    document.getElementById("customer").value = "";
+    document.getElementById("link").value = "";
+    document.getElementById("budget").value = "";
+    document.getElementById("transaction").value = "";
+
+  }catch(error){
+    console.error(error);
+    showMessage(
+      "orderMessage",
+      "Order could not be submitted. Please check Firebase Rules and try again.",
+      "red"
+    );
+  }finally{
+    button.disabled = false;
+    button.textContent = "SUBMIT ORDER";
+  }
 }
 
-orders.forEach(o=>{
-let div=document.createElement("div");
-div.className="order";
+async function adminLogin(){
 
-let details=document.createElement("p");
-details.textContent="Order: "+o.id+" | "+o.customer+" | "+o.category+" | "+o.service+" | Rs "+o.budget+" | Status: "+o.status;
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const button = document.getElementById("loginButton");
 
-let link=document.createElement("a");
-link.href=o.link;
-link.target="_blank";
-link.rel="noopener";
-link.textContent="Open customer link";
+  if(!email || !password){
+    showMessage("loginMessage","Enter your email and password.","red");
+    return;
+  }
 
-let approve=document.createElement("button");
-approve.textContent="Approve";
-approve.onclick=()=>updateStatus(o.id,"Approved");
+  button.disabled = true;
+  button.textContent = "Logging in...";
 
-let reject=document.createElement("button");
-reject.textContent="Reject";
-reject.onclick=()=>updateStatus(o.id,"Rejected");
+  try{
+    await signInWithEmailAndPassword(auth,email,password);
+  }catch(error){
+    console.error(error);
+    showMessage(
+      "loginMessage",
+      "Login failed. Check your email and password.",
+      "red"
+    );
+  }finally{
+    button.disabled = false;
+    button.textContent = "Login";
+  }
+}
 
-div.append(details,link,document.createElement("br"),approve,reject);
-box.appendChild(div);
+async function adminLogout(){
+  try{
+    await signOut(auth);
+  }catch(error){
+    alert("Logout failed.");
+  }
+}
+
+function renderOrders(snapshot){
+
+  const orders = [];
+
+  snapshot.forEach(item => {
+    orders.push({
+      id: item.id,
+      ...item.data()
+    });
+  });
+
+  document.getElementById("adminCount").textContent = orders.length;
+  document.getElementById("orderCount").textContent = orders.length;
+
+  document.getElementById("pendingCount").textContent =
+    orders.filter(o => o.status === "Pending").length;
+
+  document.getElementById("approvedCount").textContent =
+    orders.filter(o => o.status === "Approved").length;
+
+  document.getElementById("rejectedCount").textContent =
+    orders.filter(o => o.status === "Rejected").length;
+
+  const box = document.getElementById("adminOrders");
+  box.innerHTML = "";
+
+  if(orders.length === 0){
+    box.textContent = "No orders yet.";
+    return;
+  }
+
+  orders.forEach(o => {
+
+    const div = document.createElement("div");
+    div.className = "order";
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Customer: " + o.customer +
+      " | Category: " + o.category +
+      " | Service: " + o.service +
+      " | Budget: Rs " + o.budget +
+      " | Transaction ID: " + o.transaction +
+      " | Status: " + o.status;
+
+    const link = document.createElement("a");
+    link.href = o.link;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "Open customer link";
+
+    const status = document.createElement("p");
+    status.className = "status";
+    status.textContent = "Status: " + o.status;
+
+    const actions = document.createElement("div");
+    actions.className = "admin-actions";
+
+    const approve = document.createElement("button");
+    approve.className = "approve";
+    approve.textContent = "Approve";
+    approve.onclick = () => updateOrderStatus(o.id,"Approved");
+
+    const reject = document.createElement("button");
+    reject.className = "reject";
+    reject.textContent = "Reject";
+    reject.onclick = () => updateOrderStatus(o.id,"Rejected");
+
+    actions.append(approve,reject);
+    div.append(details,link,status,actions);
+    box.appendChild(div);
+  });
+}
+
+async function updateOrderStatus(id,status){
+
+  if(!loggedIn){
+    alert("Admin login required.");
+    return;
+  }
+
+  try{
+    await updateDoc(doc(db,"orders",id),{
+      status: status
+    });
+  }catch(error){
+    console.error(error);
+    alert("Could not update order status.");
+  }
+}
+
+function startAdminOrders(){
+
+  if(stopOrdersListener){
+    stopOrdersListener();
+    stopOrdersListener = null;
+  }
+
+  const ordersQuery = query(
+    collection(db,"orders"),
+    orderBy("createdAt","desc")
+  );
+
+  stopOrdersListener = onSnapshot(
+    ordersQuery,
+    snapshot => renderOrders(snapshot),
+    error => {
+      console.error(error);
+      document.getElementById("adminOrders").textContent =
+        "Could not load orders. Check Firestore Rules.";
+    }
+  );
+}
+
+onAuthStateChanged(auth, async user => {
+
+  if(user && user.uid === ADMIN_UID){
+
+    loggedIn = true;
+
+    document.getElementById("adminArea").classList.remove("hidden");
+    document.getElementById("adminLoginNotice").classList.add("hidden");
+    document.getElementById("loginSection").classList.add("hidden");
+
+    startAdminOrders();
+
+  }else{
+
+    loggedIn = false;
+
+    if(stopOrdersListener){
+      stopOrdersListener();
+      stopOrdersListener = null;
+    }
+
+    document.getElementById("adminArea").classList.add("hidden");
+    document.getElementById("adminLoginNotice").classList.remove("hidden");
+    document.getElementById("loginSection").classList.remove("hidden");
+    document.getElementById("orderCount").textContent = "0";
+
+    if(user){
+      await signOut(auth);
+      showMessage(
+        "loginMessage",
+        "This account is not authorized as administrator.",
+        "red"
+      );
+    }
+  }
 });
-}
 
-try{
-orders=JSON.parse(localStorage.getItem("socialBoostOrders")||"[]");
-if(!Array.isArray(orders))orders=[];
-}catch(e){
-orders=[];
-}
+window.loadServices = loadServices;
+window.choose = choose;
+window.copyNumber = copyNumber;
+window.submitOrder = submitOrder;
+window.adminLogin = adminLogin;
+window.adminLogout = adminLogout;
+window.updateOrderStatus = updateOrderStatus;
 
 loadServices();
-renderOrders();
+
 </script>
- <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
-
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyBy-SBmGADLsfnQUwGMLf5kN1qIh1Fh1Eg",
-    authDomain: "social-boost-portal.firebaseapp.com",
-    projectId: "social-boost-portal",
-    storageBucket: "social-boost-portal.firebasestorage.app",
-    messagingSenderId: "414212645874",
-    appId: "1:414212645874:web:8587f15e02701ec13dc16b",
-    measurementId: "G-Y0ES7K16BH"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-</script> 
 
 </body>
 </html>
