@@ -7,59 +7,56 @@
 <title>Social Boost Portal</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6f9;color:#26354a;font-family:Arial,sans-serif}
-header{background:white;padding:18px 20px;display:flex;justify-content:space-between;position:sticky;top:0;box-shadow:0 2px 12px #0001}
-.logo{font-size:20px;font-weight:800;color:#079d76}
+body{margin:0;background:#f3f6f9;color:#26354a;font-family:Arial}
+header{background:white;padding:18px;display:flex;justify-content:space-between;box-shadow:0 2px 12px #ddd}
+.logo{font-size:21px;font-weight:bold;color:#079d76}
 .container{max-width:1000px;margin:auto;padding:18px}
-.dashboard,.panel,.card{background:white;border-radius:22px;padding:22px;margin-bottom:20px;box-shadow:0 3px 15px #0001}
+.card,.panel{background:white;border-radius:18px;padding:22px;margin-bottom:20px;box-shadow:0 3px 15px #ddd}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#f7f9fc;border:1px solid #e0e7ef;border-radius:20px;padding:18px}
-.stat strong{display:block;font-size:23px;margin-top:25px}
-.platforms{display:flex;gap:12px;overflow:auto;padding:15px 0}
-.platform{min-width:65px;height:65px;border:0;border-radius:18px;color:white;font-size:27px;cursor:pointer}
-.ig{background:#e1306c}.tt{background:#000}.yt{background:red}.fb{background:#1877f2}.sc{background:#ffdf00;color:#111}
-h2{font-size:21px}
-label{display:block;font-weight:bold;margin:24px 0 10px}
-input,select{width:100%;padding:16px;border:2px solid #e0e7ef;border-radius:16px;font:inherit}
-.notice{background:#f6f9fc;border:1px solid #e0e7ef;padding:18px;border-radius:16px;line-height:1.6}
-.submit{width:100%;background:#0aa77b;color:white;padding:19px;border:0;border-radius:16px;font-size:18px;font-weight:bold;margin-top:28px;cursor:pointer}
-.copy{background:#079d76;color:white;padding:12px 22px;border:0;border-radius:10px;cursor:pointer}
-footer{text-align:center;padding:28px;color:#718096}
-.small{font-size:13px;color:#6b7890;line-height:1.5}
-@media(max-width:500px){.container{padding:12px}}
+.stat{background:#f5f8fc;padding:18px;border-radius:14px}
+.stat strong{display:block;font-size:23px;margin-top:12px}
+label{display:block;font-weight:bold;margin:20px 0 8px}
+input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+button{cursor:pointer}
+.submit{width:100%;padding:17px;background:#079d76;color:white;border:0;border-radius:12px;font-size:17px;margin-top:20px}
+.copy{background:#079d76;color:white;border:0;padding:11px 18px;border-radius:8px}
+.notice{padding:15px;background:#f4f7fa;border-radius:10px}
+.platforms{display:flex;gap:10px;margin:15px 0}
+.platform{padding:14px;border:0;border-radius:10px;color:white;font-weight:bold}
+.ig{background:#e1306c}.tt{background:black}.yt{background:red}.fb{background:#1877f2}
+.order{padding:15px;border:1px solid #ddd;border-radius:12px;margin-top:12px}
+.small{font-size:13px;color:#667}
+footer{text-align:center;padding:25px}
 </style>
 </head>
 <body>
 
 <header>
 <div class="logo">🚀 SOCIAL BOOST</div>
-<div>PKR ☾</div>
+<div>PKR</div>
 </header>
 
 <main class="container">
 
-<section class="dashboard">
+<section class="card">
 <h2>Welcome to Social Boost Panel</h2>
 <div class="stats">
-<div class="stat">💳 My Balance<strong>Rs 0.00</strong></div>
-<div class="stat">🪙 Amount Spent<strong>Rs 0.00</strong></div>
-<div class="stat">📅 Today's Spend<strong>Rs 0.00</strong></div>
-<div class="stat">📦 Panel Orders<strong id="orders">0</strong></div>
+<div class="stat">💳 My Balance<strong>Rs 0</strong></div>
+<div class="stat">🪙 Amount Spent<strong>Rs 0</strong></div>
+<div class="stat">📅 Today's Spend<strong>Rs 0</strong></div>
+<div class="stat">📦 Panel Orders<strong id="orderCount">0</strong></div>
 </div>
 </section>
 
 <section class="panel">
+<h2>Place New Order</h2>
 
 <div class="platforms">
-<button class="platform ig" onclick="pick('Instagram')">◎</button>
-<button class="platform tt" onclick="pick('TikTok')">♪</button>
-<button class="platform yt" onclick="pick('YouTube')">▶</button>
-<button class="platform fb" onclick="pick('Facebook')">f</button>
-<button class="platform sc" onclick="pick('Snapchat')">👻</button>
+<button class="platform ig" onclick="choose('Instagram')">Instagram</button>
+<button class="platform tt" onclick="choose('TikTok')">TikTok</button>
+<button class="platform yt" onclick="choose('YouTube')">YouTube</button>
+<button class="platform fb" onclick="choose('Facebook')">Facebook</button>
 </div>
-
-<h2>Search for a service...</h2>
-<input id="search" placeholder="Search service name..." oninput="filterService()">
 
 <label>Category</label>
 <select id="category" onchange="loadServices()">
@@ -67,56 +64,53 @@ footer{text-align:center;padding:28px;color:#718096}
 <option>TikTok</option>
 <option>YouTube</option>
 <option>Facebook</option>
-<option>Snapchat</option>
 </select>
 
 <label>Service</label>
-<select id="service" onchange="updateInfo()"></select>
+<select id="service"></select>
 
-<label>Description</label>
-<div class="notice" id="description">Choose a service.</div>
+<label>Public Content Link</label>
+<input id="link" type="url" placeholder="https://..." required>
 
-<label>Average Time</label>
-<div class="notice">To be confirmed after campaign review.</div>
-
-<label>Enter Link</label>
-<input id="link" type="url" placeholder="Paste your public content link">
+<label>Your Name</label>
+<input id="customer" placeholder="Enter your name" required>
 
 <label>Campaign Budget (PKR)</label>
-<input id="budget" type="number" min="1" placeholder="Enter your campaign budget">
-
-<label>Charge</label>
-<div class="notice" id="charge">Enter campaign budget above</div>
-
-<div class="payment-box">
-<h3>Pay with EasyPaisa</h3>
-<p>Send your desired payment amount through EasyPaisa.</p>
+<input id="budget" type="number" min="1" placeholder="Enter amount">
 
 <label>EasyPaisa Number</label>
 <p id="easyNumber">03XXXXXXXXX</p>
-
 <button class="copy" onclick="copyNumber()">Copy Number</button>
 
 <label>Transaction ID</label>
-<input type="text" id="transactionId" placeholder="Enter Transaction ID">
+<input id="transaction" placeholder="Enter transaction ID">
+
+<div class="notice" style="margin-top:18px">
+Payment verification is manual. Never share your PIN or OTP.
 </div>
 
-<button class="submit" onclick="submitOrder()">➤ SUBMIT ORDER</button>
-
-<p class="small">
-Demo only. Payments and orders are not processed.
-A secure backend and payment verification are required.
-</p>
-
+<button class="submit" onclick="submitOrder()">SUBMIT ORDER</button>
+<p class="small">Demo order system. Real payment verification and secure backend connection are still required.</p>
 </section>
 
 <section class="card">
-<h2>How to Place an Order</h2>
-<p>1. Select your social media platform.</p>
-<p>2. Choose a promotion service.</p>
-<p>3. Enter your public content link.</p>
-<p>4. Enter your campaign budget.</p>
-<p>5. Submit your request.</p>
+<h2>Admin Dashboard</h2>
+<div class="notice">
+Total Orders: <strong id="adminCount">0</strong><br>
+Pending Orders: <strong id="pendingCount">0</strong><br>
+Approved Orders: <strong id="approvedCount">0</strong>
+</div>
+<div id="adminOrders"></div>
+</section>
+
+<section class="card">
+<h2>Admin Login</h2>
+<label>Email</label>
+<input id="adminEmail" type="email" placeholder="Admin email">
+<label>Password</label>
+<input id="adminPassword" type="password" placeholder="Admin password">
+<button class="submit" onclick="adminLogin()">Login</button>
+<p id="loginMessage"></p>
 </section>
 
 </main>
@@ -124,110 +118,165 @@ A secure backend and payment verification are required.
 <footer>© 2026 Social Boost Portal</footer>
 
 <script>
-
-const data={
-Instagram:["Instagram Post Promotion","Instagram Reel Advertising","Instagram Page Promotion"],
-TikTok:["TikTok Video Promotion","TikTok Account Promotion"],
-YouTube:["YouTube Video Advertising","YouTube Channel Promotion"],
-Facebook:["Facebook Page Promotion","Facebook Post Advertising"],
-Snapchat:["Snapchat Story Promotion","Snapchat Content Promotion"]
+const services={
+Instagram:["Instagram Post Promotion","Instagram Reel Promotion","Instagram Page Advertising"],
+TikTok:["TikTok Video Promotion","TikTok Account Advertising"],
+YouTube:["YouTube Video Promotion","YouTube Channel Advertising"],
+Facebook:["Facebook Page Promotion","Facebook Post Advertising"]
 };
 
-function loadServices(){
-const category=document.getElementById("category").value;
-const select=document.getElementById("service");
-select.innerHTML="";
+let orders=[];
+let loggedIn=false;
 
-data[category].forEach(item=>{
-const option=document.createElement("option");
+function loadServices(){
+let category=document.getElementById("category").value;
+let select=document.getElementById("service");
+select.innerHTML="";
+services[category].forEach(item=>{
+let option=document.createElement("option");
 option.textContent=item;
 select.appendChild(option);
 });
-
-updateInfo();
-filterService();
 }
 
-function pick(name){
+function choose(name){
 document.getElementById("category").value=name;
 loadServices();
 }
 
-function updateInfo(){
-const service=document.getElementById("service").value;
-document.getElementById("description").textContent=
-service+" — Genuine audience promotion campaign.";
-}
-
-function filterService(){
-const query=document.getElementById("search").value.toLowerCase();
-const options=document.getElementById("service").options;
-
-for(let i=0;i<options.length;i++){
-options[i].hidden=!options[i].text.toLowerCase().includes(query);
-}
-}
-
-document.getElementById("budget").addEventListener("input",function(){
-document.getElementById("charge").textContent=
-this.value>0?"Campaign Budget: Rs "+this.value:"Enter campaign budget above";
-});
-
 function copyNumber(){
-const number=document.getElementById("easyNumber").textContent.trim();
-navigator.clipboard.writeText(number).then(()=>{
-alert("Number Copied!");
-}).catch(()=>{
+let number=document.getElementById("easyNumber").textContent;
+if(navigator.clipboard){
+navigator.clipboard.writeText(number)
+.then(()=>alert("Number copied!"))
+.catch(()=>alert("Please copy manually."));
+}else{
 alert("Please copy the number manually.");
-});
+}
+}
+
+function saveOrders(){
+try{
+localStorage.setItem("socialBoostOrders",JSON.stringify(orders));
+}catch(e){
+alert("Could not save orders on this browser.");
+}
 }
 
 function submitOrder(){
+let customer=document.getElementById("customer").value.trim();
+let link=document.getElementById("link").value.trim();
+let budget=Number(document.getElementById("budget").value);
+let transaction=document.getElementById("transaction").value.trim();
 
-const link=document.getElementById("link").value.trim();
-const budget=Number(document.getElementById("budget").value);
-const transactionId=document.getElementById("transactionId").value.trim();
-
-if(!link || !/^https?:\/\/.+/i.test(link)){
-alert("Please enter a valid public link.");
+if(!customer||!link||!budget||budget<1||!transaction){
+alert("Please complete all fields.");
+return;
+}
+if(!/^https?:\/\/.+/i.test(link)){
+alert("Enter a valid public link.");
+return;
+}
+if(!Number.isSafeInteger(budget)){
+alert("Enter a valid whole-number budget.");
 return;
 }
 
-if(!budget || budget<1){
-alert("Please enter your campaign budget.");
+let order={
+id:"SB"+Date.now(),
+customer:customer,
+category:document.getElementById("category").value,
+service:document.getElementById("service").value,
+link:link,
+budget:budget,
+transaction:transaction,
+status:"Pending"
+};
+
+orders.push(order);
+saveOrders();
+renderOrders();
+
+alert("Demo order saved in this browser. Payment is not verified.");
+}
+
+function adminLogin(){
+let email=document.getElementById("adminEmail").value;
+let password=document.getElementById("adminPassword").value;
+
+/* Demo only: replace with secure server authentication */
+if(email==="admin@example.com" && password==="CHANGE_THIS_PASSWORD"){
+loggedIn=true;
+document.getElementById("loginMessage").textContent="Demo admin login successful.";
+renderOrders();
+}else{
+document.getElementById("loginMessage").textContent="Login failed. Configure secure server authentication first.";
+}
+}
+
+function updateStatus(id,status){
+if(!loggedIn){
+alert("Admin login required.");
+return;
+}
+let order=orders.find(o=>o.id===id);
+if(order){
+order.status=status;
+saveOrders();
+renderOrders();
+}
+}
+
+function renderOrders(){
+document.getElementById("orderCount").textContent=orders.length;
+document.getElementById("adminCount").textContent=orders.length;
+document.getElementById("pendingCount").textContent=orders.filter(o=>o.status==="Pending").length;
+document.getElementById("approvedCount").textContent=orders.filter(o=>o.status==="Approved").length;
+
+let box=document.getElementById("adminOrders");
+box.innerHTML="";
+
+if(!loggedIn){
+box.textContent="Please login to view order details.";
 return;
 }
 
-if(!transactionId){
-alert("Please enter your Transaction ID.");
-return;
+orders.forEach(o=>{
+let div=document.createElement("div");
+div.className="order";
+
+let details=document.createElement("p");
+details.textContent="Order: "+o.id+" | "+o.customer+" | "+o.category+" | "+o.service+" | Rs "+o.budget+" | Status: "+o.status;
+
+let link=document.createElement("a");
+link.href=o.link;
+link.target="_blank";
+link.rel="noopener";
+link.textContent="Open customer link";
+
+let approve=document.createElement("button");
+approve.textContent="Approve";
+approve.onclick=()=>updateStatus(o.id,"Approved");
+
+let reject=document.createElement("button");
+reject.textContent="Reject";
+reject.onclick=()=>updateStatus(o.id,"Rejected");
+
+div.append(details,link,document.createElement("br"),approve,reject);
+box.appendChild(div);
+});
 }
 
-alert("Demo only: Your form is validated, but no payment or order has been submitted. Backend verification is required.");
-
+try{
+orders=JSON.parse(localStorage.getItem("socialBoostOrders")||"[]");
+if(!Array.isArray(orders))orders=[];
+}catch(e){
+orders=[];
 }
 
 loadServices();
-
+renderOrders();
 </script>
-  <section class="card">
-<h2>🔐 Admin Dashboard</h2>
-<p>Total Orders: <strong id="adminOrders">0</strong></p>
-<p>Pending Orders: <strong>0</strong></p>
-<p>Approved Orders: <strong>0</strong></p>
-<p class="small">Demo dashboard. Secure login and backend are required for real customer orders.</p>
-</section>
- 
-<!-- Admin Login -->
-<section id="admin-login" style="max-width:400px;margin:40px auto;padding:25px;background:#fff;border-radius:15px;box-shadow:0 2px 15px #ccc;">
-  <h2 style="text-align:center;">Admin Login</h2>
-  <form id="adminForm">
-    <input type="email" id="adminEmail" placeholder="Admin Email" required style="width:100%;padding:12px;margin:10px 0;box-sizing:border-box;">
-    <input type="password" id="adminPassword" placeholder="Password" required style="width:100%;padding:12px;margin:10px 0;box-sizing:border-box;">
-    <button type="submit" style="width:100%;padding:12px;background:#5425df;color:white;border:0;border-radius:8px;">Login</button>
-  </form>
-  <p id="loginMessage"></p>
-</section>
- 
+
 </body>
 </html>
