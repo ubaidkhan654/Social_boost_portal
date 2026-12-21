@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,30 +8,36 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6f9;color:#26354a;font-family:Arial,sans-serif}
-header{background:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #00000008}
+header{background:white;padding:18px 20px;display:flex;justify-content:space-between;position:sticky;top:0;box-shadow:0 2px 12px #0001}
 .logo{font-size:20px;font-weight:800;color:#079d76}
 .container{max-width:1000px;margin:auto;padding:18px}
-.dashboard,.panel,.card{background:#fff;border-radius:22px;padding:22px;margin-bottom:20px;box-shadow:0 3px 15px #00000008}
+.dashboard,.panel,.card{background:white;border-radius:22px;padding:22px;margin-bottom:20px;box-shadow:0 3px 15px #0001}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stat{background:#f7f9fc;border:1px solid #e0e7ef;border-radius:20px;padding:18px}
-.stat strong{display:block;font-size:23px;margin-top:25px;color:#152238}
+.stat strong{display:block;font-size:23px;margin-top:25px}
 .platforms{display:flex;gap:12px;overflow:auto;padding:15px 0}
-.platform{min-width:70px;height:70px;border:0;border-radius:20px;color:white;font-size:28px;cursor:pointer}
-.ig{background:#e1306c}.tt{background:#000}.yt{background:#f00}.fb{background:#1877f2}.sc{background:#ffdf00;color:#111}
+.platform{min-width:65px;height:65px;border:0;border-radius:18px;color:white;font-size:27px;cursor:pointer}
+.ig{background:#e1306c}.tt{background:#000}.yt{background:red}.fb{background:#1877f2}.sc{background:#ffdf00;color:#111}
 h2{font-size:21px}
 label{display:block;font-weight:bold;margin:24px 0 10px}
-input,select{width:100%;padding:16px;border:2px solid #e0e7ef;border-radius:16px;background:#fff;color:#26354a;outline:none;font:inherit}
-input:focus,select:focus{border-color:#079d76}
+input,select{width:100%;padding:16px;border:2px solid #e0e7ef;border-radius:16px;font:inherit}
 .notice{background:#f6f9fc;border:1px solid #e0e7ef;padding:18px;border-radius:16px;line-height:1.6}
 .submit{width:100%;background:#0aa77b;color:white;padding:19px;border:0;border-radius:16px;font-size:18px;font-weight:bold;margin-top:28px;cursor:pointer}
+.copy{background:#079d76;color:white;padding:12px 22px;border:0;border-radius:10px;cursor:pointer}
 footer{text-align:center;padding:28px;color:#718096}
 .small{font-size:13px;color:#6b7890;line-height:1.5}
-@media(max-width:500px){.container{padding:12px}.stat{padding:14px}.stat strong{font-size:20px}}
+@media(max-width:500px){.container{padding:12px}}
 </style>
 </head>
 <body>
-<header><div class="logo">🚀 SOCIAL BOOST</div><div>PKR　☾</div></header>
+
+<header>
+<div class="logo">🚀 SOCIAL BOOST</div>
+<div>PKR ☾</div>
+</header>
+
 <main class="container">
+
 <section class="dashboard">
 <h2>Welcome to Social Boost Panel</h2>
 <div class="stats">
@@ -40,58 +47,84 @@ footer{text-align:center;padding:28px;color:#718096}
 <div class="stat">📦 Panel Orders<strong id="orders">0</strong></div>
 </div>
 </section>
+
 <section class="panel">
+
 <div class="platforms">
-<button class="platform ig" onclick="pick('Instagram')" aria-label="Instagram">◎</button>
-<button class="platform tt" onclick="pick('TikTok')" aria-label="TikTok">♪</button>
-<button class="platform yt" onclick="pick('YouTube')" aria-label="YouTube">▶</button>
-<button class="platform fb" onclick="pick('Facebook')" aria-label="Facebook">f</button>
-<button class="platform sc" onclick="pick('Snapchat')" aria-label="Snapchat">👻</button>
+<button class="platform ig" onclick="pick('Instagram')">◎</button>
+<button class="platform tt" onclick="pick('TikTok')">♪</button>
+<button class="platform yt" onclick="pick('YouTube')">▶</button>
+<button class="platform fb" onclick="pick('Facebook')">f</button>
+<button class="platform sc" onclick="pick('Snapchat')">👻</button>
 </div>
+
 <h2>Search for a service...</h2>
 <input id="search" placeholder="Search service name..." oninput="filterService()">
-<label for="category">Category</label>
+
+<label>Category</label>
 <select id="category" onchange="loadServices()">
-<option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>Snapchat</option>
+<option>Instagram</option>
+<option>TikTok</option>
+<option>YouTube</option>
+<option>Facebook</option>
+<option>Snapchat</option>
 </select>
-<label for="service">Service</label>
+
+<label>Service</label>
 <select id="service" onchange="updateInfo()"></select>
+
 <label>Description</label>
-<div class="notice" id="description">Choose a service to see its details.</div>
+<div class="notice" id="description">Choose a service.</div>
+
 <label>Average Time</label>
-<div class="notice">◷　To be confirmed after campaign review</div>
-<label for="link">Enter Link</label>
+<div class="notice">To be confirmed after campaign review.</div>
+
+<label>Enter Link</label>
 <input id="link" type="url" placeholder="Paste your public content link">
-<label for="budget">Campaign Budget (PKR)</label>
+
+<label>Campaign Budget (PKR)</label>
 <input id="budget" type="number" min="1" placeholder="Enter your campaign budget">
+
 <label>Charge</label>
 <div class="notice" id="charge">Enter campaign budget above</div>
- <div class="payment-box">
-  <h3>Pay with EasyPaisa</h3>
-  <p>Send your desired payment amount through EasyPaisa.</p>
-  <label>EasyPaisa Number</label>
-</p>03473892224</p>
-  <button onclick="navigator.clipboard.writeText('03473892224'); alert('Number Copied!')">
-Copy Number
-</button>
-  <label>Transaction ID</label>
-  <input type="text" id="transactionId"
-         placeholder="Enter Transaction ID">
+
+<div class="payment-box">
+<h3>Pay with EasyPaisa</h3>
+<p>Send your desired payment amount through EasyPaisa.</p>
+
+<label>EasyPaisa Number</label>
+<p id="easyNumber">03XXXXXXXXX</p>
+
+<button class="copy" onclick="copyNumber()">Copy Number</button>
+
+<label>Transaction ID</label>
+<input type="text" id="transactionId" placeholder="Enter Transaction ID">
 </div>
+
 <button class="submit" onclick="submitOrder()">➤ SUBMIT ORDER</button>
-<p class="small">This is a front-end demo. Orders, customer accounts, balances and payments are not connected yet. Services must use genuine, platform-compliant promotion—not fake followers, bots or artificial engagement.</p>
+
+<p class="small">
+Demo only. Payments and orders are not processed.
+A secure backend and payment verification are required.
+</p>
+
 </section>
+
 <section class="card">
 <h2>How to Place an Order</h2>
 <p>1. Select your social media platform.</p>
-<p>2. Choose a genuine promotion service.</p>
+<p>2. Choose a promotion service.</p>
 <p>3. Enter your public content link.</p>
 <p>4. Enter your campaign budget.</p>
-<p>5. Submit your request for review and quotation.</p>
+<p>5. Submit your request.</p>
 </section>
+
 </main>
+
 <footer>© 2026 Social Boost Portal</footer>
+
 <script>
+
 const data={
 Instagram:["Instagram Post Promotion","Instagram Reel Advertising","Instagram Page Promotion"],
 TikTok:["TikTok Video Promotion","TikTok Account Promotion"],
@@ -99,48 +132,83 @@ YouTube:["YouTube Video Advertising","YouTube Channel Promotion"],
 Facebook:["Facebook Page Promotion","Facebook Post Advertising"],
 Snapchat:["Snapchat Story Promotion","Snapchat Content Promotion"]
 };
+
 function loadServices(){
- const category=document.getElementById("category").value;
- const select=document.getElementById("service");
- select.innerHTML="";
- data[category].forEach(item=>{
-  const option=document.createElement("option");
-  option.textContent=item;select.appendChild(option);
- });
- updateInfo();filterService();
-}
-function pick(name){
- document.getElementById("category").value=name;loadServices();
- document.querySelector(".panel").scrollIntoView({behavior:"smooth"});
-}
-function updateInfo(){
- const platform=document.getElementById("category").value;
- const service=document.getElementById("service").value;
- document.getElementById("description").textContent=
- service+" — genuine audience promotion campaign. Final quotation is confirmed before payment.";
-}
-function filterService(){
- const query=document.getElementById("search").value.toLowerCase();
- const options=document.getElementById("service").options;
- for(let i=0;i<options.length;i++) options[i].hidden=!options[i].text.toLowerCase().includes(query);
-}
-document.getElementById("budget").addEventListener("input",function(){
- document.getElementById("charge").textContent=this.value>0?"Estimated campaign budget: Rs "+this.value:"Enter campaign budget above";
+const category=document.getElementById("category").value;
+const select=document.getElementById("service");
+select.innerHTML="";
+
+data[category].forEach(item=>{
+const option=document.createElement("option");
+option.textContent=item;
+select.appendChild(option);
 });
-function submitOrder(){
- const link=document.getElementById("link").value;
-const budget=Number(document.getElementById("budget").value);
 
-if(!link){
-
-if(!budget||budget<1){
- alert("Please enter your campaign budget.");
- return;
+updateInfo();
+filterService();
 }
 
-alert("Demo only: Connect a secure backend before accepting real payments.");
-}
+function pick(name){
+document.getElementById("category").value=name;
 loadServices();
+}
+
+function updateInfo(){
+const service=document.getElementById("service").value;
+document.getElementById("description").textContent=
+service+" — Genuine audience promotion campaign.";
+}
+
+function filterService(){
+const query=document.getElementById("search").value.toLowerCase();
+const options=document.getElementById("service").options;
+
+for(let i=0;i<options.length;i++){
+options[i].hidden=!options[i].text.toLowerCase().includes(query);
+}
+}
+
+document.getElementById("budget").addEventListener("input",function(){
+document.getElementById("charge").textContent=
+this.value>0?"Campaign Budget: Rs "+this.value:"Enter campaign budget above";
+});
+
+function copyNumber(){
+const number=document.getElementById("easyNumber").textContent.trim();
+navigator.clipboard.writeText(number).then(()=>{
+alert("Number Copied!");
+}).catch(()=>{
+alert("Please copy the number manually.");
+});
+}
+
+function submitOrder(){
+
+const link=document.getElementById("link").value.trim();
+const budget=Number(document.getElementById("budget").value);
+const transactionId=document.getElementById("transactionId").value.trim();
+
+if(!link || !/^https?:\/\/.+/i.test(link)){
+alert("Please enter a valid public link.");
+return;
+}
+
+if(!budget || budget<1){
+alert("Please enter your campaign budget.");
+return;
+}
+
+if(!transactionId){
+alert("Please enter your Transaction ID.");
+return;
+}
+
+alert("Demo only: Your form is validated, but no payment or order has been submitted. Backend verification is required.");
+
+}
+
+loadServices();
+
 </script>
 </body>
 </html>
