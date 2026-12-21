@@ -19,14 +19,11 @@ label{display:block;font-weight:bold;margin:18px 0 8px}
 input,select{width:100%;padding:14px;border:1px solid #ddd;border-radius:10px;font-size:15px}
 button{cursor:pointer}
 .submit{width:100%;padding:15px;background:#079d76;color:white;border:0;border-radius:12px;font-size:16px;margin-top:18px}
-.copy{background:#079d76;color:white;border:0;padding:11px 18px;border-radius:8px}
-.notice{padding:15px;background:#f4f7fa;border-radius:10px;margin:12px 0}
 .platforms{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
 .platform{padding:13px;border:0;border-radius:10px;color:white;font-weight:bold}
-.ig{background:#e1306c}.tt{background:black}.yt{background:red}.fb{background:#1877f2}
+.ig{background:#e1306c}.tt{background:black}.yt{background:red}.fb{background:#1877f2}.sc{background:#e0c900;color:#222}
 .order{padding:15px;border:1px solid #ddd;border-radius:12px;margin-top:12px;overflow-wrap:anywhere}
 .small{font-size:13px;color:#667}
-footer{text-align:center;padding:25px}
 .hidden{display:none!important}
 .status{font-weight:bold;color:#079d76}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
@@ -34,627 +31,445 @@ footer{text-align:center;padding:25px}
 .approve{background:#d8f5e8;color:#08794e}
 .reject{background:#ffe1e1;color:#b42318}
 .logout{background:#333;color:white;padding:10px;border:0;border-radius:8px}
+.notice{padding:15px;background:#f4f7fa;border-radius:10px;margin:12px 0}
+footer{text-align:center;padding:25px}
 @media(max-width:500px){.stats{grid-template-columns:1fr}.card,.panel{padding:16px}}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">🚀 SOCIAL BOOST</div>
-  <div>PKR</div>
+ <div class="logo">🚀 SOCIAL BOOST PORTAL</div>
+ <div>PKR</div>
 </header>
 
 <main class="container">
 
 <section class="card">
-  <h2>Welcome to Social Boost Panel</h2>
-  <div class="stats">
-    <div class="stat">💳 My Balance<strong id="balance">Rs 0</strong></div>
-    <div class="stat">🪙 Amount Spent<strong id="spent">Rs 0</strong></div>
-    <div class="stat">📦 My Orders<strong id="myOrderCount">0</strong></div>
-    <div class="stat">📅 Account<strong id="accountStatus">Guest</strong></div>
-  </div>
+ <h2>Welcome to Social Boost Portal</h2>
+ <p>Social Media Promotion & Creative Services</p>
+ <div class="stats">
+  <div class="stat">My Balance<strong id="balance">Rs 0</strong></div>
+  <div class="stat">Amount Spent<strong id="spent">Rs 0</strong></div>
+  <div class="stat">My Orders<strong id="myOrderCount">0</strong></div>
+  <div class="stat">Account<strong id="accountStatus">Guest</strong></div>
+ </div>
 </section>
 
 <section class="card" id="authSection">
-  <h2>Customer Account</h2>
-
-  <label>Your Name (for new account)</label>
-  <input id="customerName" placeholder="Enter your name">
-
-  <label>Email</label>
-  <input id="customerEmail" type="email" placeholder="Enter email">
-
-  <label>Password</label>
-  <input id="customerPassword" type="password" placeholder="At least 6 characters">
-
-  <button class="submit" onclick="customerSignup()">Create Account</button>
-  <button class="submit" style="background:#26354a" onclick="customerLogin()">Login</button>
-  <p id="authMessage" class="small"></p>
+ <h2>Customer Account</h2>
+ <label>Your Name</label>
+ <input id="customerName" placeholder="Enter your name">
+ <label>Email</label>
+ <input id="customerEmail" type="email" placeholder="Enter email">
+ <label>Password</label>
+ <input id="customerPassword" type="password" placeholder="At least 6 characters">
+ <button class="submit" onclick="customerSignup()">Create Account</button>
+ <button class="submit" style="background:#26354a" onclick="customerLogin()">Login</button>
+ <p id="authMessage" class="small"></p>
 </section>
 
 <section class="card hidden" id="customerSection">
-  <h2>My Account</h2>
-  <p id="welcomeCustomer"></p>
-  <button class="logout" onclick="logout()">Logout</button>
-</section>
-
-<section class="panel hidden" id="customerTools">
-  <h2>Add Balance</h2>
-  <p class="small">Send payment only after checking the payment details. Your balance is updated after admin verification.</p>
-
-  <label>EasyPaisa Number</label>
-  <p id="easyNumber">03XXXXXXXXX</p>
-  <button class="copy" onclick="copyNumber()">Copy Number</button>
-
-  <label>Amount (PKR)</label>
-  <input id="depositAmount" type="number" min="1" step="1" placeholder="Enter amount">
-
-  <label>Transaction ID</label>
-  <input id="depositTransaction" placeholder="Enter transaction ID">
-
-  <button class="submit" onclick="requestDeposit()">Submit Deposit Request</button>
-  <p id="depositMessage" class="small"></p>
+ <h2>My Account</h2>
+ <p id="welcomeCustomer"></p>
+ <button class="logout" onclick="logout()">Logout</button>
 </section>
 
 <section class="panel hidden" id="orderSection">
-  <h2>Place New Order</h2>
+ <h2>Place New Order</h2>
+ <p>Select a platform and a service.</p>
 
-  <div class="platforms">
-    <button class="platform ig" onclick="choose('Instagram')">Instagram</button>
-    <button class="platform tt" onclick="choose('TikTok')">TikTok</button>
-    <button class="platform yt" onclick="choose('YouTube')">YouTube</button>
-    <button class="platform fb" onclick="choose('Facebook')">Facebook</button>
-  </div>
+ <div class="platforms">
+  <button class="platform ig" onclick="choose('Instagram')">Instagram</button>
+  <button class="platform tt" onclick="choose('TikTok')">TikTok</button>
+  <button class="platform fb" onclick="choose('Facebook')">Facebook</button>
+  <button class="platform yt" onclick="choose('YouTube')">YouTube</button>
+  <button class="platform sc" onclick="choose('Snapchat')">Snapchat</button>
+ </div>
 
-  <label>Category</label>
-  <select id="category" onchange="loadServices()">
-    <option>Instagram</option>
-    <option>TikTok</option>
-    <option>YouTube</option>
-    <option>Facebook</option>
-  </select>
+ <label>Category</label>
+ <select id="category" onchange="loadServices()">
+  <option value="Instagram">Instagram</option>
+  <option value="TikTok">TikTok</option>
+  <option value="Facebook">Facebook</option>
+  <option value="YouTube">YouTube</option>
+  <option value="Snapchat">Snapchat</option>
+ </select>
 
-  <label>Service</label>
-  <select id="service"></select>
+ <label>Service</label>
+ <select id="service"></select>
 
-  <label>Public Content Link</label>
-  <input id="link" type="url" placeholder="https://...">
+ <label>Public Content Link</label>
+ <input id="link" type="url" placeholder="https://...">
 
-  <label>Campaign Budget (PKR)</label>
-  <input id="budget" type="number" min="1" step="1" placeholder="Enter amount">
+ <label>Campaign Budget (PKR)</label>
+ <input id="budget" type="number" min="1" placeholder="Enter campaign budget">
 
-  <button class="submit" onclick="submitOrder()">SUBMIT ORDER</button>
-  <p id="orderMessage" class="small"></p>
+ <button class="submit" onclick="submitOrder()">SUBMIT ORDER</button>
+ <p id="orderMessage" class="small"></p>
 </section>
 
 <section class="card hidden" id="myOrdersSection">
-  <h2>My Orders</h2>
-  <div id="myOrders"></div>
+ <h2>My Orders</h2>
+ <div id="myOrders"></div>
 </section>
 
 <section class="card hidden" id="adminSection">
-  <h2>Admin Dashboard</h2>
-  <button class="logout" onclick="logout()">Logout Admin</button>
-
-  <div class="notice">
-    Total Orders: <strong id="adminCount">0</strong><br>
-    Pending Orders: <strong id="pendingCount">0</strong><br>
-    Approved Orders: <strong id="approvedCount">0</strong><br>
-    Deposit Requests: <strong id="depositCount">0</strong>
-  </div>
-
-  <h3>Order Requests</h3>
-  <div id="adminOrders"></div>
-
-  <h3>Deposit Requests</h3>
-  <div id="adminDeposits"></div>
+ <h2>Admin Dashboard</h2>
+ <button class="logout" onclick="logout()">Logout Admin</button>
+ <div class="notice">
+  Total Orders: <strong id="adminCount">0</strong><br>
+  Pending Orders: <strong id="pendingCount">0</strong><br>
+  Approved Orders: <strong id="approvedCount">0</strong>
+ </div>
+ <h3>Order Requests</h3>
+ <div id="adminOrders"></div>
 </section>
 
 <section class="card" id="adminLoginSection">
-  <h2>Admin Login</h2>
-  <label>Admin Email</label>
-  <input id="adminEmail" type="email" placeholder="Admin email">
-  <label>Admin Password</label>
-  <input id="adminPassword" type="password" placeholder="Admin password">
-  <button class="submit" onclick="adminLogin()">Admin Login</button>
-  <p id="adminMessage" class="small"></p>
+ <h2>Admin Login</h2>
+ <label>Admin Email</label>
+ <input id="adminEmail" type="email" placeholder="Admin email">
+ <label>Admin Password</label>
+ <input id="adminPassword" type="password" placeholder="Admin password">
+ <button class="submit" onclick="adminLogin()">Admin Login</button>
+ <p id="adminMessage" class="small"></p>
 </section>
-
 </main>
 
 <footer>© 2026 Social Boost Portal</footer>
 
 <script type="module">
-
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
-}
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
-  getFirestore,
-  collection,
-  addDoc,
-  getDoc,
-  setDoc,
-  doc,
-  updateDoc,
-  onSnapshot,
-  query,
-  where,
-  runTransaction,
-  serverTimestamp
-}
-from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+ getFirestore,collection,addDoc,getDoc,setDoc,
+ doc,updateDoc,onSnapshot,query,where,runTransaction,
+ serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyBy-SBmGADLsfnQUwGMLf5kN1qIh1Fh1Eg",
-  authDomain: "social-boost-portal.firebaseapp.com",
-  projectId: "social-boost-portal",
-  storageBucket: "social-boost-portal.firebasestorage.app",
-  messagingSenderId: "414212645874",
-  appId: "1:414212645874:web:8587f15e02701ec13dc16b",
-  measurementId: "G-Y0ES7K16BH"
+const firebaseConfig={
+ apiKey:"AIzaSyBy-SBmGADLsfnQUwGMLf5kN1qIh1Fh1Eg",
+ authDomain:"social-boost-portal.firebaseapp.com",
+ projectId:"social-boost-portal",
+ storageBucket:"social-boost-portal.firebasestorage.app",
+ messagingSenderId:"414212645874",
+ appId:"1:414212645874:web:8587f15e02701ec13dc16b",
+ measurementId:"G-Y0ES7K16BH"
 };
 
-const ADMIN_UID = "ZUIXPnhMEeUSNUmZwHFqzNuVqg32";
+const ADMIN_UID="ZUIXPnhMEeUSNUmZwHFqzNuVqg32";
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const services = {
-  Instagram: ["Instagram Post Promotion","Instagram Reel Promotion","Instagram Page Advertising"],
-  TikTok: ["TikTok Video Promotion","TikTok Account Advertising"],
-  YouTube: ["YouTube Video Promotion","YouTube Channel Advertising"],
-  Facebook: ["Facebook Page Promotion","Facebook Post Advertising"]
+const services={
+ Instagram:[
+  "Instagram Content Promotion",
+  "Instagram Reel Promotion",
+  "Instagram Advertising Campaign",
+  "Instagram Profile Management",
+  "Instagram Post Design"
+ ],
+ TikTok:[
+  "TikTok Video Promotion",
+  "TikTok Advertising Campaign",
+  "TikTok Video Editing",
+  "TikTok Content Creation",
+  "TikTok Account Management"
+ ],
+ Facebook:[
+  "Facebook Page Promotion",
+  "Facebook Post Advertising",
+  "Facebook Content Creation",
+  "Facebook Video Editing",
+  "Facebook Page Management"
+ ],
+ YouTube:[
+  "YouTube Video Promotion",
+  "YouTube Advertising Campaign",
+  "YouTube Thumbnail Design",
+  "YouTube Video Editing",
+  "YouTube Channel Management"
+ ],
+ Snapchat:[
+  "Snapchat Advertising Campaign",
+  "Snapchat Story Promotion",
+  "Snapchat Content Creation",
+  "Snapchat Video Editing",
+  "Snapchat Profile Management"
+ ]
 };
 
-let currentUser = null;
-let stops = [];
+let currentUser=null;
+let stops=[];
 
-function message(id,text,color=""){
-  const el=document.getElementById(id);
-  el.textContent=text;
-  if(color) el.style.color=color;
+function msg(id,text,color=""){
+ const el=document.getElementById(id);
+ el.textContent=text;
+ if(color)el.style.color=color;
 }
 
-function money(value){
-  return "Rs " + Number(value || 0).toLocaleString("en-PK");
+function money(v){
+ return "Rs "+Number(v||0).toLocaleString("en-PK");
 }
 
 function clearListeners(){
-  stops.forEach(stop=>stop());
-  stops=[];
+ stops.forEach(stop=>stop());
+ stops=[];
 }
 
 function loadServices(){
-  const category=document.getElementById("category").value;
-  const select=document.getElementById("service");
-  select.innerHTML="";
-  services[category].forEach(name=>{
-    const option=document.createElement("option");
-    option.value=name;
-    option.textContent=name;
-    select.appendChild(option);
-  });
+ const category=document.getElementById("category").value;
+ const select=document.getElementById("service");
+ select.innerHTML="";
+ services[category].forEach(name=>{
+  const option=document.createElement("option");
+  option.value=name;
+  option.textContent=name;
+  select.appendChild(option);
+ });
 }
 
 function choose(name){
-  document.getElementById("category").value=name;
-  loadServices();
-}
-
-async function copyNumber(){
-  const number=document.getElementById("easyNumber").textContent;
-  try{
-    await navigator.clipboard.writeText(number);
-    alert("Number copied!");
-  }catch(e){
-    alert("Please copy the number manually.");
-  }
+ document.getElementById("category").value=name;
+ loadServices();
 }
 
 async function ensureProfile(user,name=""){
-  const profileRef=doc(db,"users",user.uid);
-  const profile=await getDoc(profileRef);
-
-  if(!profile.exists()){
-    await setDoc(profileRef,{
-      name:name || user.email || "Customer",
-      email:user.email || "",
-      balance:0,
-      spent:0
-    });
-  }
+ const ref=doc(db,"users",user.uid);
+ const snap=await getDoc(ref);
+ if(!snap.exists()){
+  await setDoc(ref,{
+   name:name||user.email||"Customer",
+   email:user.email||"",
+   balance:0,
+   spent:0
+  });
+ }
 }
 
 async function customerSignup(){
-  const name=document.getElementById("customerName").value.trim();
-  const email=document.getElementById("customerEmail").value.trim();
-  const password=document.getElementById("customerPassword").value;
-
-  if(!name || !email || password.length<6){
-    message("authMessage","Enter your name, valid email and password of at least 6 characters.","red");
-    return;
-  }
-
-  try{
-    const result=await createUserWithEmailAndPassword(auth,email,password);
-    await ensureProfile(result.user,name);
-    message("authMessage","Account created successfully.","green");
-  }catch(error){
-    console.error(error);
-    message("authMessage","Could not create account: "+error.message,"red");
-  }
+ const name=document.getElementById("customerName").value.trim();
+ const email=document.getElementById("customerEmail").value.trim();
+ const password=document.getElementById("customerPassword").value;
+ if(!name||!email||password.length<6){
+  msg("authMessage","Enter your name, valid email and password of at least 6 characters.","red");
+  return;
+ }
+ try{
+  const result=await createUserWithEmailAndPassword(auth,email,password);
+  await ensureProfile(result.user,name);
+  msg("authMessage","Account created successfully.","green");
+ }catch(e){
+  console.error(e);
+  msg("authMessage","Could not create account: "+e.message,"red");
+ }
 }
 
 async function customerLogin(){
-  const email=document.getElementById("customerEmail").value.trim();
-  const password=document.getElementById("customerPassword").value;
-
-  if(!email || !password){
-    message("authMessage","Enter your email and password.","red");
-    return;
-  }
-
-  try{
-    await signInWithEmailAndPassword(auth,email,password);
-  }catch(error){
-    console.error(error);
-    message("authMessage","Login failed. Check your details.","red");
-  }
+ const email=document.getElementById("customerEmail").value.trim();
+ const password=document.getElementById("customerPassword").value;
+ if(!email||!password){
+  msg("authMessage","Enter your email and password.","red");
+  return;
+ }
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+ }catch(e){
+  msg("authMessage","Login failed. Check your details.","red");
+ }
 }
 
 async function adminLogin(){
-  const email=document.getElementById("adminEmail").value.trim();
-  const password=document.getElementById("adminPassword").value;
-
-  if(!email || !password){
-    message("adminMessage","Enter admin email and password.","red");
-    return;
-  }
-
-  try{
-    await signInWithEmailAndPassword(auth,email,password);
-  }catch(error){
-    console.error(error);
-    message("adminMessage","Admin login failed. Check your details.","red");
-  }
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+ if(!email||!password){
+  msg("adminMessage","Enter admin email and password.","red");
+  return;
+ }
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+ }catch(e){
+  msg("adminMessage","Admin login failed. Check your details.","red");
+ }
 }
 
 async function logout(){
-  await signOut(auth);
-}
-
-async function requestDeposit(){
-  if(!currentUser) return;
-
-  const amount=Number(document.getElementById("depositAmount").value);
-  const transaction=document.getElementById("depositTransaction").value.trim();
-
-  if(!Number.isSafeInteger(amount) || amount<=0 || !transaction){
-    message("depositMessage","Enter a valid amount and transaction ID.","red");
-    return;
-  }
-
-  try{
-    await addDoc(collection(db,"deposits"),{
-      userId:currentUser.uid,
-      amount:amount,
-      transaction:transaction,
-      status:"Pending",
-      createdAt:serverTimestamp()
-    });
-
-    document.getElementById("depositAmount").value="";
-    document.getElementById("depositTransaction").value="";
-    message("depositMessage","Deposit request submitted. Awaiting manual verification.","green");
-  }catch(error){
-    console.error(error);
-    message("depositMessage","Could not submit request. Check Firebase Rules.","red");
-  }
+ await signOut(auth);
 }
 
 async function submitOrder(){
-  if(!currentUser) return;
+ if(!currentUser)return;
+ const category=document.getElementById("category").value;
+ const service=document.getElementById("service").value;
+ const link=document.getElementById("link").value.trim();
+ const budget=Number(document.getElementById("budget").value);
 
-  const category=document.getElementById("category").value;
-  const service=document.getElementById("service").value;
-  const link=document.getElementById("link").value.trim();
-  const budget=Number(document.getElementById("budget").value);
+ let parsed;
+ try{parsed=new URL(link)}catch(e){
+  msg("orderMessage","Enter a valid link.","red");
+  return;
+ }
 
-  let parsed;
-  try{parsed=new URL(link)}catch(e){
-    message("orderMessage","Enter a valid link.","red");
-    return;
-  }
+ if(parsed.protocol!=="https:"||!Number.isSafeInteger(budget)||budget<=0){
+  msg("orderMessage","Use a valid HTTPS link and whole-number budget.","red");
+  return;
+ }
 
-  if(parsed.protocol!=="https:" || !Number.isSafeInteger(budget) || budget<=0){
-    message("orderMessage","Use a valid HTTPS link and whole-number budget.","red");
-    return;
-  }
-
-  try{
-    const profile=await getDoc(doc(db,"users",currentUser.uid));
-    const balance=profile.exists()?Number(profile.data().balance||0):0;
-
-    if(budget>balance){
-      message("orderMessage","Insufficient balance. Please add balance first.","red");
-      return;
-    }
-
-    await addDoc(collection(db,"orders"),{
-      userId:currentUser.uid,
-      customer:currentUser.email,
-      category:category,
-      service:service,
-      link:link,
-      budget:budget,
-      status:"Pending",
-      createdAt:serverTimestamp()
-    });
-
-    document.getElementById("link").value="";
-    document.getElementById("budget").value="";
-    message("orderMessage","Order submitted. Admin approval is required before the balance is deducted.","green");
-  }catch(error){
-    console.error(error);
-    message("orderMessage","Could not submit order. Please check Firebase Rules.","red");
-  }
+ try{
+  await addDoc(collection(db,"orders"),{
+   userId:currentUser.uid,
+   customer:currentUser.email,
+   category,service,link,budget,
+   status:"Pending",
+   createdAt:serverTimestamp()
+  });
+  document.getElementById("link").value="";
+  document.getElementById("budget").value="";
+  msg("orderMessage","Order submitted. Admin approval is required.","green");
+ }catch(e){
+  console.error(e);
+  msg("orderMessage","Could not submit order. Check Firebase Rules.","red");
+ }
 }
 
 function listenCustomer(user){
-  const profileRef=doc(db,"users",user.uid);
+ const profileRef=doc(db,"users",user.uid);
+ stops.push(onSnapshot(profileRef,snap=>{
+  if(!snap.exists())return;
+  const data=snap.data();
+  document.getElementById("balance").textContent=money(data.balance);
+  document.getElementById("spent").textContent=money(data.spent);
+ },e=>console.error(e)));
 
-  stops.push(onSnapshot(profileRef,snapshot=>{
-    if(!snapshot.exists()) return;
-    const data=snapshot.data();
-    document.getElementById("balance").textContent=money(data.balance);
-    document.getElementById("spent").textContent=money(data.spent);
-  },error=>console.error(error)));
-
-  const ownOrders=query(
-    collection(db,"orders"),
-    where("userId","==",user.uid)
-  );
-
-  stops.push(onSnapshot(ownOrders,snapshot=>{
-    document.getElementById("myOrderCount").textContent=snapshot.size;
-    const box=document.getElementById("myOrders");
-    box.innerHTML="";
-
-    if(snapshot.empty){
-      box.textContent="You have no orders yet.";
-      return;
-    }
-
-    snapshot.forEach(item=>{
-      const data=item.data();
-      const div=document.createElement("div");
-      div.className="order";
-      const p=document.createElement("p");
-      p.textContent=data.category+" | "+data.service+" | "+money(data.budget);
-      const status=document.createElement("p");
-      status.className="status";
-      status.textContent="Status: "+data.status;
-      div.append(p,status);
-      box.appendChild(div);
-    });
-  },error=>console.error(error)));
+ const ownOrders=query(collection(db,"orders"),where("userId","==",user.uid));
+ stops.push(onSnapshot(ownOrders,snap=>{
+  document.getElementById("myOrderCount").textContent=snap.size;
+  const box=document.getElementById("myOrders");
+  box.innerHTML="";
+  if(snap.empty){box.textContent="You have no orders yet.";return;}
+  snap.forEach(item=>{
+   const d=item.data();
+   const div=document.createElement("div");
+   div.className="order";
+   const p=document.createElement("p");
+   p.textContent=d.category+" | "+d.service+" | "+money(d.budget);
+   const status=document.createElement("p");
+   status.className="status";
+   status.textContent="Status: "+d.status;
+   div.append(p,status);
+   box.appendChild(div);
+  });
+ },e=>console.error(e)));
 }
 
 async function approveOrder(orderId,userId){
-  try{
-    await runTransaction(db,async transaction=>{
-      const orderRef=doc(db,"orders",orderId);
-      const userRef=doc(db,"users",userId);
-      const orderSnap=await transaction.get(orderRef);
-      const userSnap=await transaction.get(userRef);
-
-      if(!orderSnap.exists() || !userSnap.exists()) throw new Error("Order or customer not found.");
-
-      const order=orderSnap.data();
-      const user=userSnap.data();
-
-      if(order.status!=="Pending") throw new Error("This order has already been processed.");
-
-      const balance=Number(user.balance||0);
-      const amount=Number(order.budget||0);
-
-      if(amount<=0 || balance<amount) throw new Error("Customer does not have enough balance.");
-
-      transaction.update(userRef,{
-        balance:balance-amount,
-        spent:Number(user.spent||0)+amount
-      });
-
-      transaction.update(orderRef,{status:"Approved"});
-    });
-
-    alert("Order approved and balance updated.");
-  }catch(error){
-    console.error(error);
-    alert(error.message || "Could not approve order.");
-  }
+ try{
+  await runTransaction(db,async tx=>{
+   const orderRef=doc(db,"orders",orderId);
+   const userRef=doc(db,"users",userId);
+   const orderSnap=await tx.get(orderRef);
+   const userSnap=await tx.get(userRef);
+   if(!orderSnap.exists()||!userSnap.exists())throw new Error("Record not found.");
+   const order=orderSnap.data();
+   const user=userSnap.data();
+   if(order.status!=="Pending")throw new Error("Already processed.");
+   const amount=Number(order.budget||0);
+   const balance=Number(user.balance||0);
+   if(amount<=0||balance<amount)throw new Error("Customer does not have enough balance.");
+   tx.update(userRef,{balance:balance-amount,spent:Number(user.spent||0)+amount});
+   tx.update(orderRef,{status:"Approved"});
+  });
+  alert("Order approved.");
+ }catch(e){alert(e.message||"Could not approve order.");}
 }
 
-async function rejectOrder(orderId){
-  try{
-    await updateDoc(doc(db,"orders",orderId),{status:"Rejected"});
-  }catch(error){
-    console.error(error);
-    alert("Could not reject order.");
-  }
+async function rejectOrder(id){
+ try{
+  await updateDoc(doc(db,"orders",id),{status:"Rejected"});
+ }catch(e){alert("Could not reject order.");}
 }
 
-async function approveDeposit(depositId,userId){
-  try{
-    await runTransaction(db,async transaction=>{
-      const depositRef=doc(db,"deposits",depositId);
-      const userRef=doc(db,"users",userId);
-      const depositSnap=await transaction.get(depositRef);
-      const userSnap=await transaction.get(userRef);
-
-      if(!depositSnap.exists() || !userSnap.exists()) throw new Error("Record not found.");
-
-      const deposit=depositSnap.data();
-      const user=userSnap.data();
-
-      if(deposit.status!=="Pending") throw new Error("This deposit was already processed.");
-
-      const amount=Number(deposit.amount||0);
-      if(!Number.isSafeInteger(amount) || amount<=0) throw new Error("Invalid deposit amount.");
-
-      transaction.update(userRef,{
-        balance:Number(user.balance||0)+amount
-      });
-
-      transaction.update(depositRef,{status:"Approved"});
-    });
-
-    alert("Deposit approved. Customer balance updated.");
-  }catch(error){
-    console.error(error);
-    alert(error.message || "Could not approve deposit.");
-  }
-}
-
-async function rejectDeposit(depositId){
-  try{
-    await updateDoc(doc(db,"deposits",depositId),{status:"Rejected"});
-  }catch(error){
-    console.error(error);
-    alert("Could not reject deposit.");
-  }
-}
-
-function addAction(container,label,className,callback){
-  const button=document.createElement("button");
-  button.textContent=label;
-  button.className=className;
-  button.onclick=callback;
-  container.appendChild(button);
+function addAction(box,label,cls,fn){
+ const b=document.createElement("button");
+ b.textContent=label;b.className=cls;b.onclick=fn;box.appendChild(b);
 }
 
 function listenAdmin(){
-  stops.push(onSnapshot(collection(db,"orders"),snapshot=>{
-    const box=document.getElementById("adminOrders");
-    box.innerHTML="";
-    let pending=0,approved=0;
-
-    snapshot.forEach(item=>{
-      const o=item.data();
-      if(o.status==="Pending") pending++;
-      if(o.status==="Approved") approved++;
-
-      const div=document.createElement("div");
-      div.className="order";
-
-      const info=document.createElement("p");
-      info.textContent="Customer: "+o.customer+" | "+o.category+" | "+o.service+" | "+money(o.budget)+" | "+o.status;
-
-      const link=document.createElement("a");
-      link.href=o.link;
-      link.target="_blank";
-      link.rel="noopener";
-      link.textContent="Open customer link";
-
-      div.append(info,link);
-
-      if(o.status==="Pending"){
-        const actions=document.createElement("div");
-        actions.className="actions";
-        addAction(actions,"Approve","approve",()=>approveOrder(item.id,o.userId));
-        addAction(actions,"Reject","reject",()=>rejectOrder(item.id));
-        div.appendChild(actions);
-      }
-
-      box.appendChild(div);
-    });
-
-    document.getElementById("adminCount").textContent=snapshot.size;
-    document.getElementById("pendingCount").textContent=pending;
-    document.getElementById("approvedCount").textContent=approved;
-  },error=>console.error(error)));
-
-  stops.push(onSnapshot(collection(db,"deposits"),snapshot=>{
-    const box=document.getElementById("adminDeposits");
-    box.innerHTML="";
-    document.getElementById("depositCount").textContent=snapshot.size;
-
-    snapshot.forEach(item=>{
-      const d=item.data();
-      const div=document.createElement("div");
-      div.className="order";
-
-      const info=document.createElement("p");
-      info.textContent="Customer UID: "+d.userId+" | Amount: "+money(d.amount)+" | Transaction: "+d.transaction+" | "+d.status;
-      div.appendChild(info);
-
-      if(d.status==="Pending"){
-        const actions=document.createElement("div");
-        actions.className="actions";
-        addAction(actions,"Verify & Add Balance","approve",()=>approveDeposit(item.id,d.userId));
-        addAction(actions,"Reject","reject",()=>rejectDeposit(item.id));
-        div.appendChild(actions);
-      }
-
-      box.appendChild(div);
-    });
-  },error=>console.error(error)));
+ stops.push(onSnapshot(collection(db,"orders"),snap=>{
+  const box=document.getElementById("adminOrders");
+  box.innerHTML="";
+  let pending=0,approved=0;
+  snap.forEach(item=>{
+   const o=item.data();
+   if(o.status==="Pending")pending++;
+   if(o.status==="Approved")approved++;
+   const div=document.createElement("div");
+   div.className="order";
+   const info=document.createElement("p");
+   info.textContent="Customer: "+o.customer+" | "+o.category+" | "+o.service+" | "+money(o.budget)+" | "+o.status;
+   const link=document.createElement("a");
+   link.href=o.link;link.target="_blank";link.rel="noopener";
+   link.textContent="Open customer link";
+   div.append(info,link);
+   if(o.status==="Pending"){
+    const actions=document.createElement("div");
+    actions.className="actions";
+    addAction(actions,"Approve","approve",()=>approveOrder(item.id,o.userId));
+    addAction(actions,"Reject","reject",()=>rejectOrder(item.id));
+    div.appendChild(actions);
+   }
+   box.appendChild(div);
+  });
+  document.getElementById("adminCount").textContent=snap.size;
+  document.getElementById("pendingCount").textContent=pending;
+  document.getElementById("approvedCount").textContent=approved;
+ },e=>console.error(e)));
 }
 
 onAuthStateChanged(auth,async user=>{
-  clearListeners();
-  currentUser=user;
+ clearListeners();
+ currentUser=user;
+ const ids=["authSection","customerSection","orderSection","myOrdersSection","adminSection"];
+ ids.forEach(id=>document.getElementById(id).classList.add("hidden"));
+ document.getElementById("adminLoginSection").classList.remove("hidden");
 
-  const ids=[
-    "authSection","customerSection","customerTools",
-    "orderSection","myOrdersSection","adminSection"
-  ];
+ if(!user){
+  document.getElementById("accountStatus").textContent="Guest";
+  document.getElementById("balance").textContent="Rs 0";
+  document.getElementById("spent").textContent="Rs 0";
+  document.getElementById("myOrderCount").textContent="0";
+  document.getElementById("authSection").classList.remove("hidden");
+  return;
+ }
 
-  ids.forEach(id=>document.getElementById(id).classList.add("hidden"));
-  document.getElementById("adminLoginSection").classList.remove("hidden");
+ if(user.uid===ADMIN_UID){
+  document.getElementById("accountStatus").textContent="Admin";
+  document.getElementById("adminSection").classList.remove("hidden");
+  document.getElementById("adminLoginSection").classList.add("hidden");
+  listenAdmin();
+  return;
+ }
 
-  if(!user){
-    document.getElementById("accountStatus").textContent="Guest";
-    document.getElementById("balance").textContent="Rs 0";
-    document.getElementById("spent").textContent="Rs 0";
-    document.getElementById("authSection").classList.remove("hidden");
-    return;
-  }
-
-  if(user.uid===ADMIN_UID){
-    document.getElementById("accountStatus").textContent="Admin";
-    document.getElementById("adminSection").classList.remove("hidden");
-    document.getElementById("adminLoginSection").classList.add("hidden");
-    listenAdmin();
-    return;
-  }
-
-  try{
-    await ensureProfile(user);
-    document.getElementById("accountStatus").textContent="Active";
-    document.getElementById("welcomeCustomer").textContent="Logged in as "+user.email;
-    document.getElementById("customerSection").classList.remove("hidden");
-    document.getElementById("customerTools").classList.remove("hidden");
-    document.getElementById("orderSection").classList.remove("hidden");
-    document.getElementById("myOrdersSection").classList.remove("hidden");
-    document.getElementById("adminLoginSection").classList.add("hidden");
-    listenCustomer(user);
-  }catch(error){
-    console.error(error);
-    alert("Could not load customer account. Check Firestore Rules.");
-  }
+ try{
+  await ensureProfile(user);
+  document.getElementById("accountStatus").textContent="Active";
+  document.getElementById("welcomeCustomer").textContent="Logged in as "+user.email;
+  document.getElementById("customerSection").classList.remove("hidden");
+  document.getElementById("orderSection").classList.remove("hidden");
+  document.getElementById("myOrdersSection").classList.remove("hidden");
+  document.getElementById("adminLoginSection").classList.add("hidden");
+  listenCustomer(user);
+ }catch(e){
+  console.error(e);
+  alert("Could not load account. Check Firestore Rules.");
+ }
 });
 
 window.customerSignup=customerSignup;
@@ -663,12 +478,9 @@ window.adminLogin=adminLogin;
 window.logout=logout;
 window.choose=choose;
 window.loadServices=loadServices;
-window.copyNumber=copyNumber;
-window.requestDeposit=requestDeposit;
 window.submitOrder=submitOrder;
 
 loadServices();
-
 </script>
 </body>
 </html>
