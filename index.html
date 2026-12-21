@@ -117,10 +117,19 @@ document.getElementById("budget").addEventListener("input",function(){
 });
 function submitOrder(){
  const link=document.getElementById("link").value;
- const budget=Number(document.getElementById("budget").value);
-if(!link||!/^https?:\/\//i.test(link)) 
- if(!budget||budget<1){alert("Please enter your campaign budget.");return;}
- alert("Demo only: the order form is ready visually, but a secure backend and admin approval system must be connected before accepting real orders.");
+const budget=Number(document.getElementById("budget").value);
+
+if(!link||!/^https?:\/\//i.test(link)){
+ alert("Please enter a valid public link.");
+ return;
+}
+
+if(!budget||budget<1){
+ alert("Please enter your campaign budget.");
+ return;
+}
+
+alert("Demo only: Connect a secure backend before accepting real payments.");
 }
 loadServices();
 </script>
