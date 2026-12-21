@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Boost Portal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f9;color:#26354a;font-family:Arial,sans-serif}
+header{background:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;box-shadow:0 2px 12px #00000008}
+.logo{font-size:20px;font-weight:800;color:#079d76}
+.container{max-width:1000px;margin:auto;padding:18px}
+.dashboard,.panel,.card{background:#fff;border-radius:22px;padding:22px;margin-bottom:20px;box-shadow:0 3px 15px #00000008}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#f7f9fc;border:1px solid #e0e7ef;border-radius:20px;padding:18px}
+.stat strong{display:block;font-size:23px;margin-top:25px;color:#152238}
+.platforms{display:flex;gap:12px;overflow:auto;padding:15px 0}
+.platform{min-width:70px;height:70px;border:0;border-radius:20px;color:white;font-size:28px;cursor:pointer}
+.ig{background:#e1306c}.tt{background:#000}.yt{background:#f00}.fb{background:#1877f2}.sc{background:#ffdf00;color:#111}
+h2{font-size:21px}
+label{display:block;font-weight:bold;margin:24px 0 10px}
+input,select{width:100%;padding:16px;border:2px solid #e0e7ef;border-radius:16px;background:#fff;color:#26354a;outline:none;font:inherit}
+input:focus,select:focus{border-color:#079d76}
+.notice{background:#f6f9fc;border:1px solid #e0e7ef;padding:18px;border-radius:16px;line-height:1.6}
+.submit{width:100%;background:#0aa77b;color:white;padding:19px;border:0;border-radius:16px;font-size:18px;font-weight:bold;margin-top:28px;cursor:pointer}
+footer{text-align:center;padding:28px;color:#718096}
+.small{font-size:13px;color:#6b7890;line-height:1.5}
+@media(max-width:500px){.container{padding:12px}.stat{padding:14px}.stat strong{font-size:20px}}
+</style>
+</head>
+<body>
+<header><div class="logo">🚀 SOCIAL BOOST</div><div>PKR　☾</div></header>
+<main class="container">
+<section class="dashboard">
+<h2>Welcome to Social Boost Panel</h2>
+<div class="stats">
+<div class="stat">💳 My Balance<strong>Rs 0.00</strong></div>
+<div class="stat">🪙 Amount Spent<strong>Rs 0.00</strong></div>
+<div class="stat">📅 Today's Spend<strong>Rs 0.00</strong></div>
+<div class="stat">📦 Panel Orders<strong id="orders">0</strong></div>
+</div>
+</section>
+<section class="panel">
+<div class="platforms">
+<button class="platform ig" onclick="pick('Instagram')" aria-label="Instagram">◎</button>
+<button class="platform tt" onclick="pick('TikTok')" aria-label="TikTok">♪</button>
+<button class="platform yt" onclick="pick('YouTube')" aria-label="YouTube">▶</button>
+<button class="platform fb" onclick="pick('Facebook')" aria-label="Facebook">f</button>
+<button class="platform sc" onclick="pick('Snapchat')" aria-label="Snapchat">👻</button>
+</div>
+<h2>Search for a service...</h2>
+<input id="search" placeholder="Search service name..." oninput="filterService()">
+<label for="category">Category</label>
+<select id="category" onchange="loadServices()">
+<option>Instagram</option><option>TikTok</option><option>YouTube</option><option>Facebook</option><option>Snapchat</option>
+</select>
+<label for="service">Service</label>
+<select id="service" onchange="updateInfo()"></select>
+<label>Description</label>
+<div class="notice" id="description">Choose a service to see its details.</div>
+<label>Average Time</label>
+<div class="notice">◷　To be confirmed after campaign review</div>
+<label for="link">Enter Link</label>
+<input id="link" type="url" placeholder="Paste your public content link">
+<label for="budget">Campaign Budget (PKR)</label>
+<input id="budget" type="number" min="1" placeholder="Enter your campaign budget">
+<label>Charge</label>
+<div class="notice" id="charge">Enter campaign budget above</div>
+<button class="submit" onclick="submitOrder()">➤ SUBMIT ORDER</button>
+<p class="small">This is a front-end demo. Orders, customer accounts, balances and payments are not connected yet. Services must use genuine, platform-compliant promotion—not fake followers, bots or artificial engagement.</p>
+</section>
+<section class="card">
+<h2>How to Place an Order</h2>
+<p>1. Select your social media platform.</p>
+<p>2. Choose a genuine promotion service.</p>
+<p>3. Enter your public content link.</p>
+<p>4. Enter your campaign budget.</p>
+<p>5. Submit your request for review and quotation.</p>
+</section>
+</main>
+<footer>© 2026 Social Boost Portal</footer>
+<script>
+const data={
+Instagram:["Instagram Post Promotion","Instagram Reel Advertising","Instagram Page Promotion"],
+TikTok:["TikTok Video Promotion","TikTok Account Promotion"],
+YouTube:["YouTube Video Advertising","YouTube Channel Promotion"],
+Facebook:["Facebook Page Promotion","Facebook Post Advertising"],
+Snapchat:["Snapchat Story Promotion","Snapchat Content Promotion"]
+};
+function loadServices(){
+ const category=document.getElementById("category").value;
+ const select=document.getElementById("service");
+ select.innerHTML="";
+ data[category].forEach(item=>{
+  const option=document.createElement("option");
+  option.textContent=item;select.appendChild(option);
+ });
+ updateInfo();filterService();
+}
+function pick(name){
+ document.getElementById("category").value=name;loadServices();
+ document.querySelector(".panel").scrollIntoView({behavior:"smooth"});
+}
+function updateInfo(){
+ const platform=document.getElementById("category").value;
+ const service=document.getElementById("service").value;
+ document.getElementById("description").textContent=
+ service+" — genuine audience promotion campaign. Final quotation is confirmed before payment.";
+}
+function filterService(){
+ const query=document.getElementById("search").value.toLowerCase();
+ const options=document.getElementById("service").options;
+ for(let i=0;i<options.length;i++) options[i].hidden=!options[i].text.toLowerCase().includes(query);
+}
+document.getElementById("budget").addEventListener("input",function(){
+ document.getElementById("charge").textContent=this.value>0?"Estimated campaign budget: Rs "+this.value:"Enter campaign budget above";
+});
+function submitOrder(){
+ const link=document.getElementById("link").value;
+ const budget=Number(document.getElementById("budget").value);
+ if(!link||!/^https?:\\/\\//i.test(link)){alert("Please enter a valid public content link.");return;}
+ if(!budget||budget<1){alert("Please enter your campaign budget.");return;}
+ alert("Demo only: the order form is ready visually, but a secure backend and admin approval system must be connected before accepting real orders.");
+}
+loadServices();
+</script>
+</body>
+</html>
