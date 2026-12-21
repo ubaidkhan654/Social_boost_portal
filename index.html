@@ -131,10 +131,7 @@ function submitOrder(){
  const link=document.getElementById("link").value;
 const budget=Number(document.getElementById("budget").value);
 
-if(!link||!/^https?:\/\//i.test(link)){
- alert("Please enter a valid public link.");
- return;
-}
+if(!link){
 
 if(!budget||budget<1){
  alert("Please enter your campaign budget.");
